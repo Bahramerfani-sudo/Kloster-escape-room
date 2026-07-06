@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Siegel des Schweigens – Kloster Escape Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scroll">
+  <header class="top">
+    <div class="brand">Das Siegel des Schweigens<small>Kloster St. Amandus · A.D. 1247</small></div>
+    <div class="hud">
+      <div class="timer" id="timerDisplay">00:00</div>
+      <button class="board-btn" onclick="openLeaderboard()">🏆 Rangliste</button>
+    </div>
+  </header>
+
+  <div class="seal-track">
+    <div class="seal-piece" id="seal-1">I</div>
+    <div class="seal-piece" id="seal-2">II</div>
+    <div class="seal-piece" id="seal-3">III</div>
+    <div class="seal-piece" id="seal-4">IV</div>
+  </div>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="screen active" id="screen-intro">
+      <h1 class="title">Die letzte Nacht des Abtes</h1>
+      <p class="drop-cap">Vor wenigen Stunden ist Abt Bernhard plötzlich gestorben. Noch vor der Prim, kaum dass die Sonne aufgeht, wird ein bischöflicher Visitator eintreffen, um die Bücher und die Kasse des Klosters zu prüfen. Man munkelt, der Abt habe heimlich Geld aus der Almosenkasse entnommen – ein Verstoß gegen die Regel, der das ganze Kloster in Schande stürzen könnte.</p>
+      <p>Ihr seid Novizen. In dieser Nacht müsst ihr herausfinden, was der Abt wirklich getan hat – bevor die Glocke läutet. Er hat seine Spuren klug versteckt: im Tagesablauf, im Skriptorium, im Kräutergarten und in einem versiegelten letzten Brief.</p>
+      <label class="field-label">Name eures Klosterteams</label>
+      <input type="text" id="teamNameInput" placeholder="z. B. Die Novizen von St. Amandus">
+      <div><button class="btn" onclick="startGame()">Die Glocke schweigt noch – beginnen</button></div>
+    </section>
+
+    <!-- PUZZLE 1 -->
+    <section class="screen" id="screen-1">
+      <h2 class="subtitle">I. Das Horologium – Der Tagesablauf</h2>
+      <p>In der Zelle des Abtes liegen sechs Tafeln mit den Gebetszeiten des Klosters – durcheinandergeraten. Bringt sie in die Reihenfolge, in der ein Mönch seinen Tag durchlebt: von der Mitternacht bis zur Nachtruhe.</p>
+      <ul class="hore-list" id="horeList"></ul>
+      <div class="row">
+        <button class="btn" onclick="checkHoren()">Reihenfolge prüfen</button>
+        <button class="btn secondary" onclick="useHint(1)">Hinweis nutzen (<span id="hintsLeft1"></span> übrig)</button>
+      </div>
+      <div class="hint-box" id="hintBox1">Der Tag eines Mönches beginnt in tiefster Nacht: Vigil kommt zuerst, Komplet – die Nachtruhe – zuletzt.</div>
+      <div class="feedback" id="feedback1"></div>
+      <div class="letters-reveal" id="reveal1"></div>
+    </section>
+
+    <!-- PUZZLE 2 -->
+    <section class="screen" id="screen-2">
+      <h2 class="subtitle">II. Das Palimpsest – Eine Botschaft im Gegenlicht</h2>
+      <p>Der Umschlag <strong>LABORA</strong> enthielt dieses Blatt aus dem Skriptorium. Auf den ersten Blick ein harmloser Text über das Abschreiben von Büchern – doch der Abt hat Buchstaben mit einer Nadel markiert. Haltet das Blatt gegen das Licht.</p>
+      <div class="manuscript" id="manuscript">
+        Ein Bruder, der im Skriptorium arbeitet, muss geduldig sein: Tinte wird angerührt, Feder<span class="hidden-letter">H</span>er geschnitten, Pergament vorbereitet. Man k<span class="hidden-letter">O</span>piert Psalmen und Chroniken, oft ein ganzes Ja<span class="hidden-letter">R</span> lang an einem einzigen Buch. S<span class="hidden-letter">T</span>ille herrscht im Raum, nur Federkiele kra<span class="hidden-letter">U</span>zen über das Pergament. Wer heilende Kraut<span class="hidden-letter">S</span>chriften kopiert, lernt: was Leib und Seele heilt, wächst oft ganz in der Nähe.
+      </div>
+      <div class="light-toggle" id="lightToggle" onclick="toggleLight()">
+        <div class="switch"></div> Blatt gegen das Licht halten
+      </div>
+      <label class="field-label">Verborgenes Wort</label>
+      <input type="text" id="answer2" placeholder="Lösungswort eingeben">
+      <div class="row">
+        <button class="btn" onclick="checkAnswer2()">Prüfen</button>
+        <button class="btn secondary" onclick="useHint(2)">Hinweis nutzen (<span id="hintsLeft2"></span> übrig)</button>
+      </div>
+      <div class="hint-box" id="hintBox2">Gesucht ist ein Ort, an dem Heilkräuter wachsen – lateinisch.</div>
+      <div class="feedback" id="feedback2"></div>
+    </section>
+
+    <!-- PUZZLE 3 -->
+    <section class="screen" id="screen-3">
+      <h2 class="subtitle">III. Der Kräutergarten – Heilpflanzen zuordnen</h2>
+      <p>Im Umschlag <strong>HORTUS</strong> liegen zerrissene Kärtchen aus dem Kräutergarten. Findet zu jeder Pflanze ihre Wirkung. Deckt dazu je zwei Karten auf.</p>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="feedback" id="feedback3"></div>
+    </section>
+
+    <!-- PUZZLE 4 -->
+    <section class="screen" id="screen-4">
+      <h2 class="subtitle">IV. Der verriegelte Brief</h2>
+      <p>Der Umschlag <strong>SCRIPTORIUM</strong> enthält den letzten, verriegelt gefalteten Brief des Abtes. Ihr entfaltet ihn vorsichtig, ohne ihn zu zerreißen.</p>
+      <div class="letter-text">
+        <p><em>An wen es angeht,</em></p>
+        <p>ich habe die Almosenkasse ohne Zustimmung des Kapitels geöffnet. Nicht aus Gier: Raubritter im Forst hielten drei Brüder und zwei Pilger gefangen und verlangten Lösegeld. Es blieb keine Zeit, das Kapitel einzuberufen. Ich zahlte in der Nacht – und schwieg seither aus Scham über den Regelbruch, nicht aus Schuld an der Tat.</p>
+        <p>Was Recht war und was Regel, mögen andere richten. Meine Schlussformel für dieses Buch der Wahrheit lautet: <span class="seal-phrase">PAX ET VERITAS</span>.</p>
+      </div>
+      <label class="field-label">Schlussformel eingeben, um das Siegel zu brechen</label>
+      <input type="text" id="answer4" placeholder="Schlussformel">
+      <div class="row">
+        <button class="btn" onclick="checkAnswer4()">Siegel brechen &amp; Zeit stoppen</button>
+        <button class="btn secondary" onclick="useHint(4)">Hinweis nutzen (<span id="hintsLeft4"></span> übrig)</button>
+      </div>
+      <div class="hint-box" id="hintBox4">Die Schlussformel steht direkt im Brief, farblich hervorgehoben.</div>
+      <div class="feedback" id="feedback4"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="screen-result">
+      <h2 class="subtitle">Das Siegel ist gebrochen</h2>
+      <p>Euer Team <strong id="resultTeamName"></strong> hat die Wahrheit gefunden, bevor die Glocke zur Prim läutet.</p>
+      <p>Rohzeit: <strong id="rawTime"></strong> &nbsp;·&nbsp; Hinweise genutzt: <strong id="hintsUsedDisplay"></strong> (+<span id="hintPenaltyDisplay"></span>) &nbsp;·&nbsp; Fehlversuche: <strong id="wrongUsedDisplay"></strong> (+<span id="wrongPenaltyDisplay"></span>)</p>
+      <div class="result-time" id="finalTime"></div>
+      <div><button class="btn" onclick="addToLeaderboard()" id="addBoardBtn">Auf der Rangliste eintragen</button></div>
+      <div><button class="btn secondary" onclick="resetGame()">Nächstes Team spielen lassen</button></div>
+      <p style="margin-top:20px; font-style:italic; color:var(--ink-soft);">Zur Nachbesprechung: War es richtig, dass der Abt gegen die Regel verstieß, um Menschen freizukaufen? Was hättet ihr dem Visitator gesagt?</p>
+    </section>
+
+  </main>
+</div>
+
+<div class="overlay" id="leaderboardOverlay">
+  <div class="overlay-panel">
+    <button class="close-x" onclick="closeLeaderboard()">✕ schließen</button>
+    <h3>Rangliste des Klosters</h3>
+    <table class="leaderboard">
+      <thead><tr><th>#</th><th>Team</th><th>Endzeit</th></tr></thead>
+      <tbody id="leaderboardBody"><tr><td colspan="3" style="color:#8a7a5c;">Noch kein Team eingetragen.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
